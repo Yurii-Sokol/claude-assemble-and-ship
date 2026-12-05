@@ -6,8 +6,8 @@ A small Claude Code plugin for reviewing and describing your own changes before 
 
 | Component | Name | What it does |
 |---|---|---|
-| Slash command | `/qa-kit:summarize-changes` | Lists every file touched on the current branch with a one-line description of what changed. The output is short enough to paste into a pull-request description. It only runs read-only git commands (`git diff`, `git status`, `git log`). |
-| Subagent | `code-reviewer` | Reviews recent changes for bugs, missing error handling and unclear names. Returns a short list grouped by severity (high, medium, low), each item with the file and a one-sentence fix. It can only read code (`Read`, `Grep`, `Glob`). |
+| Slash command | `/qa-kit:summarize-changes` | Lists every file touched on the current branch with a one-line description of what changed. The output is short enough to paste into a pull-request description. It compares against `origin/main` and only runs read-only git commands (`git diff`, `git status`, `git log`). |
+| Subagent | `code-reviewer` | Reviews recent changes for bugs, missing error handling and unclear names. Returns a short list grouped by severity (high, medium, low), each item with the file and a one-sentence fix. It reads code (`Read`, `Grep`, `Glob`) and uses `Bash` only for read-only git commands to find the changes. |
 
 ## Structure
 
@@ -26,7 +26,7 @@ Only `plugin.json` lives in `.claude-plugin/`; the component folders sit at the 
 
 ## Install and use
 
-Load the plugin from a local checkout:
+Load the plugin from a local checkout (run the command from the repository root):
 
 ```
 claude --plugin-dir .
