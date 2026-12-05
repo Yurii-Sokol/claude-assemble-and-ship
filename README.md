@@ -6,8 +6,8 @@ A small Claude Code plugin for reviewing and describing your own changes before 
 
 | Component | Name | What it does |
 |---|---|---|
-| Slash command | `/qa-kit:summarize-changes` | Lists every file touched on the current branch with a one-line description of what changed. The output is short enough to paste into a pull-request description. It compares against `origin/main` and only runs read-only git commands (`git diff`, `git status`, `git log`). |
-| Subagent | `code-reviewer` | Reviews recent changes for bugs, missing error handling and unclear names. Returns a short list grouped by severity (high, medium, low), each item with the file and a one-sentence fix. It reads code (`Read`, `Grep`, `Glob`) and uses `Bash` only for read-only git commands to find the changes. |
+| Slash command | `/qa-kit:summarize-changes` | Lists every file touched on the current branch with a one-line description of what changed. The output is short enough to paste into a pull-request description. It compares against `origin/main` (falling back to the default branch), reports uncommitted changes separately, and only runs read-only git commands (`git diff`, `git status`, `git log`, `git symbolic-ref`). |
+| Subagent | `code-reviewer` | Reviews recent changes for bugs, missing error handling and unclear names. Returns a short list grouped by severity (high, medium, low), each item with the file and a one-sentence fix. It reads code (`Read`, `Grep`, `Glob`) and has `Bash` access to find the changes; its instructions limit it to read-only git commands. |
 
 ## Structure
 
@@ -45,5 +45,3 @@ The **Validate plugin** GitHub check runs on every push. It checks that `.claude
 ```
 node .github/scripts/validate-plugin.js
 ```
-
-Version 0.1.0.
